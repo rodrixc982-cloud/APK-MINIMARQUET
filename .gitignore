@@ -1,0 +1,5 @@
+node_modules/
+backend/.env
+backend/backups/
+mobile/dist/
+.expo/

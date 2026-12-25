@@ -1,0 +1,56 @@
+==============================================================
+ SISTEMA DE MINIMARKET - CREDENCIALES DEL SISTEMA (CONFIDENCIAL)
+ Fresh Market - version 1.0 - 02/11/2026
+==============================================================
+
+1) APLICACION (inicio de sesion)
+   Usuario ........ admin
+   Contrasena ..... admin123
+   Rol ............ Administrador (acceso a todos los modulos)
+   Nota ........... Es el unico usuario que crea la instalacion.
+                    Los demas usuarios (Vendedor, Cajero, Almacenero)
+                    se crean en el modulo "Usuarios y roles".
+   IMPORTANTE ..... Cambie la contrasena de "admin" en cuanto el sistema
+                    quede en uso, sobre todo si esta publicado en Internet.
+
+2) BASE DE DATOS (instalacion local con XAMPP o MySQL)
+   Motor .......... MySQL 8 o MariaDB 10
+   Servidor ....... localhost
+   Puerto ......... 3306
+   Usuario ........ root
+   Contrasena ..... (vacia) con XAMPP; o la que defina al instalar MySQL
+   Base de datos .. apps_minimarket   (la crea "npm run setup")
+
+3) API DEL SISTEMA (servidor Node.js)
+   Direccion ...... http://localhost:4750
+   Puerto ......... 4750  (se cambia en backend\.env -> PORT=)
+   Prueba ......... http://localhost:4750/api/ping  ->  {"ok":true}
+   Archivo de configuracion: C:\APPS-MOVILES\app_minimarket\backend\.env
+       DB_HOST=localhost
+       DB_USER=root
+       DB_PASSWORD=
+       DB_NAME=apps_minimarket
+       DB_PORT=3306
+       PORT=4750
+       JWT_SECRET=cambia_esta_clave_larga_y_secreta_minimarket
+   (Cambie JWT_SECRET por una frase larga y propia.)
+
+4) APLICACION MOVIL / WEB
+   Web (desarrollo) ... se abre con la tecla "w" de "npx expo start"
+   Celular ............ en el login: "Configurar servidor" ->
+                        http://IP-DE-LA-PC:4750   (no use localhost)
+
+5) SERVIDOR EN INTERNET (si lo publica en un VPS; ver la guia PDF)
+   Servidor / IP ........ (la que entregue su proveedor de hosting)
+   Usuario SSH .......... root  (o el usuario que cree)
+   Dominio .............. minimarket.sunegocio.com  (ejemplo; use el suyo)
+   Usuario MySQL ........ minimarket  (cree uno propio, no use root)
+   Contrasena MySQL ..... (defina una clave fuerte)
+   JWT_SECRET ........... (genere uno con:  openssl rand -hex 32)
+
+RECOMENDACIONES DE SEGURIDAD
+ - Cambie las contrasenas iniciales antes de usar el sistema con datos reales.
+ - No deje abierto el puerto 3306 (MySQL) hacia Internet.
+ - Guarde este archivo en un lugar seguro y no lo comparta.
+ - Haga copias de seguridad periodicas (modulo "Copia de seguridad") y
+   guardelas fuera de la computadora.
